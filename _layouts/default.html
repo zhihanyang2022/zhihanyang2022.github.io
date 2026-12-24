@@ -379,9 +379,8 @@
       font-size: 12px;
     }
 
-    .sleeping-cat {
+    .corner-pet {
       position: fixed;
-      left: max(6px, env(safe-area-inset-left));
       bottom: max(8px, env(safe-area-inset-bottom));
       z-index: 2;
       display: block;
@@ -390,16 +389,26 @@
       pointer-events: none;
       image-rendering: pixelated;
       transform-origin: 50% 100%;
-      animation: sleeping-cat-breathe 3.8s ease-in-out infinite;
+      animation: corner-pet-breathe 3.8s ease-in-out infinite;
     }
 
-    @keyframes sleeping-cat-breathe {
+    .sleeping-cat {
+      right: max(6px, env(safe-area-inset-right));
+      scale: -1 1;
+    }
+
+    .sleeping-dog {
+      left: max(6px, env(safe-area-inset-left));
+      animation-delay: -1.1s;
+    }
+
+    @keyframes corner-pet-breathe {
       0%, 100% { transform: scaleY(1); }
       50% { transform: scaleY(1.055); }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .sleeping-cat { animation: none; }
+      .corner-pet { animation: none; }
     }
 
     @media (max-width: 640px) {
@@ -793,7 +802,9 @@
       <p>&copy; All rights reserved by Zhihan Yang</p>
     </footer>
   </main>
-  <img class="sleeping-cat" src="{{ '/images/sleeping-blue-cat.png' | relative_url }}" width="152" height="88"
+  <img class="corner-pet sleeping-cat" src="{{ '/images/sleeping-blue-cat.png' | relative_url }}" width="152" height="88"
+       alt="" aria-hidden="true" draggable="false">
+  <img class="corner-pet sleeping-dog" src="{{ '/images/sleeping-dog.png' | relative_url }}" width="152" height="79"
        alt="" aria-hidden="true" draggable="false">
 
   <script>
