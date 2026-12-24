@@ -37,7 +37,7 @@ plugins:
 collections:
   blog:
     output: true
-    permalink: /blog/:name/
+    permalink: /notes/:name/
 
 # Exclude from processing.
 # The following items will not be processed, by default.
