@@ -379,6 +379,29 @@
       font-size: 12px;
     }
 
+    .sleeping-cat {
+      position: fixed;
+      left: max(6px, env(safe-area-inset-left));
+      bottom: max(8px, env(safe-area-inset-bottom));
+      z-index: 2;
+      display: block;
+      width: clamp(30px, calc((100vw - 1020px) / 2), 76px);
+      height: auto;
+      pointer-events: none;
+      image-rendering: pixelated;
+      transform-origin: 50% 100%;
+      animation: sleeping-cat-breathe 3.8s ease-in-out infinite;
+    }
+
+    @keyframes sleeping-cat-breathe {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(1.055); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sleeping-cat { animation: none; }
+    }
+
     @media (max-width: 640px) {
       .home-hero {
         grid-template-columns: minmax(0, 1fr) clamp(72px, 20vw, 102px);
@@ -444,7 +467,7 @@
       </div>
       <img class="hero-portrait" src="{{ '/images/Yang_Zhihan_Photo.jpg' | relative_url }}" width="176" height="176" alt="Portrait of Zhihan Yang">
       <div class="hero-bio">
-        <p>I'm a 3rd-year PhD candidate at <a href="https://www.cs.cornell.edu/"><img class="affiliation-mark" src="{{ '/images/cornell-mark.png' | relative_url }}" width="48" height="48" alt="">&nbsp;Cornell CS</a>, where I'm fortunate to be advised by <a href="https://johnthickstun.com/">Prof. John Thickstun</a> on machine learning and generative models.</p>
+        <p>I'm a 3rd-year PhD candidate at <a href="https://www.cs.cornell.edu/"><img class="affiliation-mark" src="{{ '/images/cornell-mark.png' | relative_url }}" width="48" height="48" alt="">&nbsp;Cornell CS</a>. I'm fortunate to be advised by <a href="https://johnthickstun.com/">Prof. John Thickstun</a> on machine learning and generative models for language.</p>
         <p>I'm interning at <a href="https://research.nvidia.com/labs/genair/"><img class="affiliation-mark" src="{{ '/images/nvidia-mark.png' | relative_url }}" width="46" height="31" alt="">&nbsp;NVIDIA Fundamental GenAI Research</a>. I interned at <a href="https://ifm.ai/"><img class="affiliation-mark affiliation-mark-ifm" src="{{ '/images/ifm-mark.png' | relative_url }}" width="48" height="48" alt="">&nbsp;MBZUAI Institute of Foundation Models</a> working with <a href="https://hunterhector.github.io/">Hector Liu</a> and <a href="https://s-sahoo.com/">Subham Sahoo</a> (Summer 2025).</p>
         <div id="social-links">
           <a href="mailto:zhihany@cs.cornell.edu">Email</a>
@@ -467,7 +490,7 @@
         <!-- target="_self" overrides the page-wide <base target="_blank">, which would
              otherwise open these in-page jumps in a new tab. -->
         <ul id="focus-list">
-          <li><b>Large-scale training</b>:
+          <li><b>Large-scale LM training</b>:
             <a href="#paper-sigma" target="_self">Sigma</a> <span class="focus-venue">(ICLR 2027, NVIDIA Tech Report)</span>, <a href="#paper-replaid" target="_self">RePlaid</a> <span class="focus-venue">(NeurIPS 2026)</span>, <a href="#paper-scaling-beyond" target="_self">Scaling Beyond Masked Diffusion</a> <span class="focus-venue">(ICML 2026)</span></li>
           <li><b>Transformer architecture design</b>:
             <a href="#paper-ec-dlm" target="_self">EC-DLM</a> <span class="focus-venue">(COLM 2026)</span>, <a href="#paper-eso-lms" target="_self">Eso-LMs</a> <span class="focus-venue">(ICML 2026)</span>, <a href="#paper-block-diffusion" target="_self">Block Diffusion</a> <span class="focus-venue">(ICLR 2025 Oral)</span></li>
@@ -770,6 +793,8 @@
       <p>&copy; All rights reserved by Zhihan Yang</p>
     </footer>
   </main>
+  <img class="sleeping-cat" src="{{ '/images/sleeping-blue-cat.png' | relative_url }}" width="152" height="88"
+       alt="" aria-hidden="true" draggable="false">
 
   <script>
     // Night-mode toggle. The initial theme is already set by the inline script
