@@ -550,19 +550,20 @@
           <h2 id="blog-heading" class="section-heading">Blog</h2>
           {% assign entries = site.blog | sort: 'date' | reverse %}
           <ul class="blog-entries">
-            {% for entry in entries %}
-            <li>
-              <h3><a href="{{ entry.url | relative_url }}" target="_self">{{ entry.title | escape }}</a></h3>
-              <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%b %-d, %Y' }}</time>
-              <p>{{ entry.description | escape }}</p>
-            </li>
+            {% for entry in entries limit:5 %}
+            {% include blog-entry.html entry=entry %}
             {% endfor %}
-            <li>
-              <h3><a href="https://zhihanyang.com/blog/pml2-funda-stats/2022/03/07/fim-kl.html" target="_self">Approximating KL using FIM</a></h3>
-              <time datetime="2022-03-07">Mar 7, 2022</time>
-              <p>Estimate KL using the Fisher information matrix, then estimate the matrix from samples.</p>
-            </li>
           </ul>
+          {% if entries.size > 5 %}
+          <details class="home-disclosure">
+            <summary>Earlier posts</summary>
+            <ul class="blog-entries">
+              {% for entry in entries offset:5 %}
+              {% include blog-entry.html entry=entry %}
+              {% endfor %}
+            </ul>
+          </details>
+          {% endif %}
         </section>
         {% endif %}
 

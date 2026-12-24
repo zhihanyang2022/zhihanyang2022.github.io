@@ -261,6 +261,38 @@ h1 {
   background: var(--page-bg);
 }
 
+.blog-body .highlight {
+  border-radius: 10px;
+  background: var(--page-bg);
+}
+
+.blog-body pre {
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-size: 0.84em;
+  line-height: 1.55;
+}
+
+.blog-body figure {
+  margin: 18px 0 26px;
+  text-align: center;
+}
+
+.blog-body figure img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+.blog-body figcaption {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
 .blog-annotation {
   margin-bottom: 12px;
 }

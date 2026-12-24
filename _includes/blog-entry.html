@@ -1,0 +1,5 @@
+<li>
+  <h3><a href="{{ include.entry.url | relative_url }}" target="_self">{{ include.entry.title | escape }}</a></h3>
+  <time datetime="{{ include.entry.date | date: '%Y-%m-%d' }}">{{ include.entry.date | date: '%b %-d, %Y' }}</time>
+  <p>{{ include.entry.description | escape }}</p>
+</li>
