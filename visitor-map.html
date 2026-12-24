@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'unsafe-inline' https://waust.at/m.js https://whos.amung.us/pingjs/; style-src 'unsafe-inline' https://cdnjs.cloudflare.com/ajax/libs/balloon-css/0.5.0/balloon.min.css; img-src https://widgets.amung.us; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <title>Visitor map · Zhihan Yang</title>
+  <style>
+    body { margin: 0; overflow: hidden; }
+    #map-canvas { width: 520px; height: 260px; transform-origin: top left; }
+  </style>
+</head>
+<body>
+  <div id="map-canvas">
+    <script id="_wauhomepage">
+      var _wau = [["map", "sz1zlh1257", "homepage", 520, 260, "night", "default-orange"]];
+      var mapCanvas = document.getElementById('map-canvas');
+      function fitMap() {
+        mapCanvas.style.transform = 'scale(' + Math.min(document.documentElement.clientWidth / 520, 1) + ')';
+      }
+      fitMap();
+      window.addEventListener('resize', fitMap);
+    </script>
+  </div>
+  <script async src="https://waust.at/m.js"></script>
+</body>
+</html>

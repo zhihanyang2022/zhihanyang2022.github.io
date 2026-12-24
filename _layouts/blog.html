@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{ page.description | escape }}">
+  <title>{{ page.title | escape }} · Zhihan Yang</title>
+  <link rel="stylesheet" href="{{ '/style.css' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  {% include theme-init.html %}
+  {% if page.math %}
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.0.0/tex-chtml.js"></script>
+  {% endif %}
+</head>
+<body class="blog-page">
+  <main class="blog-article">
+    <a href="{{ '/' | relative_url }}#blog">← Back to blog</a>
+    <article>
+      <header>
+        <h1>{{ page.title | escape }}</h1>
+        <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%b %-d, %Y' }}</time>
+      </header>
+      <div class="blog-body">
+        {{ content }}
+      </div>
+    </article>
+  </main>
+</body>
+</html>

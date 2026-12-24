@@ -26,61 +26,120 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 
   <style>
-    /* Card shadows are factored out because box-shadow replaces rather than
-       accumulates: the glass panel has to restate the drop shadow alongside
-       its inset edges, or it loses the shadow entirely. */
     :root {
-      --card-shadow: 0 1px 2px rgba(16, 24, 40, 0.04),
-                     0 4px 12px rgba(16, 24, 40, 0.06);
-      --card-shadow-hover: 0 2px 4px rgba(16, 24, 40, 0.05),
-                           0 12px 28px rgba(16, 24, 40, 0.10);
-      --glass-edge: inset 1px 1px 0 rgba(255, 255, 255, 0.75),
-                    inset -1px -1px 0 rgba(255, 255, 255, 0.25);
-      --glass-fill: linear-gradient(145deg,
-                                    rgba(255, 255, 255, 0.72),
-                                    rgba(255, 255, 255, 0.42));
-      --rule: linear-gradient(to right, transparent, #d0d7de, transparent);
       --tooltip-bg: #2b313b;
       --tooltip-text: #ffffff;
     }
 
-    /* Night mode. Shadows go darker and heavier (a soft grey shadow is
-       invisible on a dark page), and the glass edge becomes a faint light
-       rim instead of a white one. */
-    html[data-theme="dark"],
-    html:not([data-theme]) {
-      --card-shadow: 0 1px 2px rgba(0, 0, 0, 0.35),
-                     0 4px 14px rgba(0, 0, 0, 0.30);
-      --card-shadow-hover: 0 2px 6px rgba(0, 0, 0, 0.40),
-                           0 14px 32px rgba(0, 0, 0, 0.45);
-      --glass-edge: inset 1px 1px 0 rgba(255, 255, 255, 0.07),
-                    inset -1px -1px 0 rgba(255, 255, 255, 0.03);
-      --glass-fill: linear-gradient(145deg,
-                                    rgba(255, 255, 255, 0.055),
-                                    rgba(255, 255, 255, 0.02));
-      --rule: linear-gradient(to right, transparent, #333a44, transparent);
+    html[data-theme="dark"] {
       --tooltip-bg: #2c333e;
       --tooltip-text: #e3e6ea;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       background-color: var(--page-bg);
-      background-image: radial-gradient(circle, var(--dot) 1px, transparent 1px);
-      background-size: 22px 22px;
     }
 
-    /* Theme toggle: pinned out of the content flow, top-right. */
+    .homepage {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 clamp(12px, 3vw, 24px);
+    }
+
+    .home-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .home-header nav,
+    #social-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 4px clamp(12px, 3.2vw, 26px);
+    }
+
+    .home-header nav a {
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .home-header nav a:hover {
+      color: var(--link);
+    }
+
+    .home-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(145px, 176px);
+      grid-template-areas: "heading portrait" "bio portrait";
+      align-items: start;
+      column-gap: clamp(24px, 6vw, 72px);
+      padding: clamp(32px, 6vw, 72px) 0 0;
+    }
+
+    .hero-heading { grid-area: heading; margin-bottom: 18px; }
+    .hero-bio { grid-area: bio; }
+
+    .home-hero h1 {
+      margin: 0;
+      font-size: clamp(34px, 6vw, 66px);
+      font-weight: 700;
+      letter-spacing: -0.055em;
+      line-height: 1.03;
+      text-align: left;
+    }
+
+    .affiliation-mark {
+      width: auto;
+      height: 1em;
+      vertical-align: -0.16em;
+    }
+
+    html[data-theme="dark"] .affiliation-mark-ifm {
+      background: #f4f6fc;
+      border-radius: 2px;
+    }
+
+    .hero-portrait {
+      grid-area: portrait;
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: 50% 33%;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+
+    .hero-bio p {
+      margin: 0 0 12px;
+    }
+
+    #social-links {
+      margin: 20px 0 14px;
+      font-weight: 600;
+    }
+
+    .home-disclosure > summary {
+      width: fit-content;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .home-disclosure > summary:hover { color: var(--link); }
+    .hero-bio .home-disclosure[open] > summary { margin-bottom: 12px; }
+
     #theme-toggle {
-      position: fixed;
-      top: 14px;
-      right: 14px;
-      z-index: 20;
       width: 36px;
       height: 36px;
+      flex: 0 0 36px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -89,14 +148,12 @@
       border-radius: 50%;
       background: var(--surface);
       color: var(--text-muted);
-      box-shadow: var(--card-shadow);
       cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
     #theme-toggle:hover {
       color: var(--link-hover);
       border-color: var(--border-strong);
-      transform: translateY(-1px);
     }
     #theme-toggle:focus-visible {
       outline: 2px solid var(--link);
@@ -109,83 +166,45 @@
     }
     /* Only one of the two glyphs is shown: the icon advertises the theme you
        would switch *to*, so the moon belongs to the light page. */
-    html:not([data-theme="light"]) #theme-toggle .icon-moon,
-    html[data-theme="light"] #theme-toggle .icon-sun {
+    html[data-theme="dark"] #theme-toggle .icon-moon,
+    html:not([data-theme="dark"]) #theme-toggle .icon-sun {
       display: none;
-    }
-    @media (max-width: 640px) {
-      #theme-toggle { top: 8px; right: 8px; }
     }
     @media (prefers-reduced-motion: reduce) {
       #theme-toggle { transition: none; }
+      html { scroll-behavior: auto; }
     }
 
     /* Thumbnails are light-background PNGs; knock them back slightly so they
        don't glare against the dark cards. */
-    html[data-theme="dark"] #papers-table img,
-    html:not([data-theme]) #papers-table img {
+    html[data-theme="dark"] #papers-table img {
       filter: brightness(0.88) contrast(1.02);
     }
 
-    /* Publication cards.
-       Card gap must stay clearly larger than the ~25px blank line that the
-       <br><br> pairs create inside a card, or the grouping reads inverted. */
     #papers-table {
-      border-spacing: 0 44px !important;
-      /* border-spacing also adds 44px above the first card and below the last;
-         pull those back so the gap to the intro sentence matches the 20px
-         rhythm used under the News heading. */
-      margin-top: -24px;
-      margin-bottom: -24px;
+      width: 100%;
+      border-spacing: 0 24px;
+      margin: -7px 0 -24px;
     }
     #papers-table > tbody > tr > td {
       background: var(--surface);
-      /* Blank lines inside a card come from <br><br> pairs, and an empty line
-         box is sized by the strut (this cell's line-height). 1.65 -> 1.32 is
-         a 20% shorter gap. The summary <p> restores 1.65 below. */
-      line-height: 1.32;
-      border-top: none;
-      border-bottom: none;
-      box-shadow: var(--card-shadow);
-      transition: box-shadow 0.25s ease, transform 0.25s ease;
+      border-block: 1px solid var(--border);
+      line-height: 1.35;
     }
     #papers-table > tbody > tr > td:first-child {
-      border-left: none;
+      border-left: 1px solid var(--border);
       border-top-left-radius: 12px;
       border-bottom-left-radius: 12px;
     }
     #papers-table > tbody > tr > td:last-child {
-      border-right: none;
+      border-right: 1px solid var(--border);
       border-top-right-radius: 12px;
       border-bottom-right-radius: 12px;
     }
-    /* Frosted-glass right panel: translucent fill + blurred backdrop, so the
-       page's dot pattern diffuses through it. The inset highlight on the top
-       and left edges is what sells it as a pane of glass. */
-    #papers-table > tbody > tr > td:last-child {
-      background: var(--glass-fill);
-      -webkit-backdrop-filter: blur(14px) saturate(165%);
-      backdrop-filter: blur(14px) saturate(165%);
-      box-shadow: var(--glass-edge), var(--card-shadow);
-    }
-    /* Browsers without backdrop-filter fall back to the solid panel */
-    @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-      #papers-table > tbody > tr > td:last-child {
-        background: var(--surface);
-      }
-    }
-    #papers-table > tbody > tr:hover > td {
-      box-shadow: var(--card-shadow-hover);
-      transform: translateY(-2px);
-    }
-    /* Keep the glass edge on hover; this rule must out-specify the one above */
-    #papers-table > tbody > tr:hover > td:last-child {
-      box-shadow: var(--glass-edge), var(--card-shadow-hover);
-    }
     #papers-table h3 {
-      font-size: 1.2em;
-      letter-spacing: -0.02em;
-      margin-bottom: 1.5em;
+      font-size: 19px;
+      line-height: 1.3;
+      font-weight: 650;
     }
     /* Author list + venue: quieter than the title, so the title leads */
     #papers-table > tbody > tr > td:last-child {
@@ -199,6 +218,7 @@
     #papers-table a {
       color: var(--link);
       font-weight: 500;
+      font-size: 13px;
     }
     /* <b> inside a link (e.g. "my talk") must keep the link colour, not the
        dark body colour from the rule above */
@@ -235,26 +255,14 @@
       user-select: none;
     }
 
-    /* Social links: sized to sit on one line in the narrow left column */
-    #social-links,
-    #social-links a {
-      font-size: 13px;
-    }
-    #social-links .sep {
-      margin: 0 5px;
-    }
-
-    /* News + Research Focus share the same bullet rhythm */
-    #news-list,
     #focus-list {
+      margin: 12px 0 0;
       padding-left: 20px;
     }
-    #news-list li,
     #focus-list li {
       margin-bottom: 7px;
       padding-left: 2px;
     }
-    #news-list li::marker,
     #focus-list li::marker {
       color: var(--text-soft);
     }
@@ -271,6 +279,28 @@
       font-size: 0.9em;
       white-space: nowrap;
     }
+
+    .news-list {
+      display: grid;
+      gap: 9px;
+      margin: 0 0 12px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .news-list li {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 10px;
+    }
+
+    .news-list time {
+      color: var(--text-muted);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .home-news .home-disclosure[open] > summary { margin-bottom: 12px; }
 
     /* Hover bubble showing a paper's full title. One shared element, moved and
        positioned by script so it can never be clipped by the viewport edge. */
@@ -322,95 +352,121 @@
       scroll-margin-top: 24px;
     }
 
-    /* Section headings get a hairline rule under them */
-    .section-heading {
-      display: block !important;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
+    .home-section {
+      margin-top: clamp(36px, 5.4vw, 60px);
+      scroll-margin-top: 20px;
     }
 
-    /* Narrow screens: let the two-column rows stack instead of squeezing */
+    .home-section .section-heading {
+      display: block;
+      margin: 0 0 16px;
+      padding-bottom: 9px;
+      border-bottom: 1px solid var(--border);
+      font-size: 23px;
+      line-height: 1.3;
+    }
+
+    .home-footer {
+      padding: 20px 0 32px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    .home-footer p,
+    .home-footer a {
+      margin: 4px 0;
+      font-size: 12px;
+    }
+
     @media (max-width: 640px) {
-      #intro-table > tbody > tr > td,
+      .home-hero {
+        grid-template-columns: minmax(0, 1fr) clamp(72px, 20vw, 102px);
+        grid-template-areas: "heading portrait" "bio bio";
+        column-gap: 13px;
+        row-gap: 18px;
+      }
+      .hero-heading { align-self: center; margin-bottom: 0; }
+      .hero-portrait { border-radius: 11px; }
+      .news-list li { grid-template-columns: 60px minmax(0, 1fr); gap: 6px; }
       #papers-table > tbody > tr > td {
         display: block;
         width: auto !important;
         max-width: none !important;
+        padding: 14px 16px !important;
       }
       #papers-table > tbody > tr > td:first-child {
         border-radius: 12px 12px 0 0;
+        border-right: 1px solid var(--border);
+        border-bottom: 0;
         text-align: center;
         padding-bottom: 0 !important;
       }
       #papers-table > tbody > tr > td:last-child {
         border-radius: 0 0 12px 12px;
+        border-left: 1px solid var(--border);
+        border-top: 0;
       }
       #papers-table > tbody > tr > td:first-child img {
-        max-width: 220px;
+        max-width: min(100%, 196px) !important;
+        max-height: 180px;
       }
-      h1 { font-size: 27px; }
     }
   </style>
 
-  <script>
-    // Runs before the body paints, so the dark page never flashes white.
-    // Dark is the default; only a visitor's own past choice overrides it.
-    (function() {
-      var stored = null;
-      try { stored = localStorage.getItem('theme'); } catch (e) {}
-      document.documentElement.setAttribute('data-theme',
-        stored === 'light' ? 'light' : 'dark');
-    })();
-  </script>
+  {% include theme-init.html %}
 </head>
 
 <body>
-  <button id="theme-toggle" type="button" aria-label="Toggle night mode" title="Toggle night mode">
-    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-    </svg>
-    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <circle cx="12" cy="12" r="4.5"></circle>
-      <path d="M12 1.6v2.2M12 20.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M1.6 12h2.2M20.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>
-    </svg>
-  </button>
-  <table style="width:100%;max-width:960px;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-    <tr style="padding:0px">
-      <td style="padding:0px">
+  <main class="homepage">
+    <header class="home-header">
+      <nav aria-label="Homepage sections">
+        <a href="#research" target="_self">Research</a>
+        <a href="{{ '/' | relative_url }}#blog" target="_self">Blog</a>
+        <a href="#publications" target="_self">Publications</a>
+      </nav>
+      <button id="theme-toggle" type="button" aria-label="Toggle night mode" title="Toggle night mode">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.5"></circle>
+          <path d="M12 1.6v2.2M12 20.2v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M1.6 12h2.2M20.2 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>
+        </svg>
+      </button>
+    </header>
 
-        <!-- Intro -->
-        <table id="intro-table" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <tr style="padding:0px">
-            <td style="padding:4% 2.5%;width:35%;max-width:35%;vertical-align:middle;text-align:center;">
-              <img style="width:100%;max-width:200px;border-radius:50%;border:3px solid var(--border-strong);box-shadow:var(--card-shadow);display:block;margin:0 auto 16px auto;" alt="profile photo" src="images/Yang_Zhihan_Photo.jpg">
-              <h1 id="name-text" style="margin:0 0 4px 0;">
-                Zhihan Yang
-              </h1>
-              <p style="margin:4px 0 14px 0;color:var(--text-muted);font-size:0.95em;letter-spacing:0.01em;">ML PhD Candidate, Cornell CS</p>
-              <p id="social-links" style="text-align:center;margin:0;font-weight:500;">
-                <a href="mailto:zhihany@cs.cornell.edu">Email</a><span class="sep">&ndash;</span><a href="https://github.com/zhihanyang2022">GitHub</a><span class="sep">&ndash;</span><a href="https://scholar.google.com/citations?user=WjinQ20AAAAJ&hl=en">Scholar</a><span class="sep">&ndash;</span><a href="https://www.linkedin.com/in/zhihanyang/">LinkedIn</a>
-              </p>
-            </td>
-            <td style="padding:4% 2.5%;width:65%;vertical-align:middle">
-              <p>I'm a 3rd-year PhD candidate at <a href="https://www.cs.cornell.edu/">Cornell CS</a>, where I'm fortunate to be advised by <a href="https://johnthickstun.com/">Prof. John Thickstun</a> on machine learning and generative models.
-              </p>
-              <p>I'm interning at <a href="https://research.nvidia.com/labs/genair/">NVIDIA Fundamental GenAI Research</a>. I interned at <a href="https://ifm.ai/">MBZUAI Institute of Foundation Models</a> working with <a href="https://hunterhector.github.io/">Hector Liu</a> and <a href="https://s-sahoo.com/">Subham Sahoo</a> (Summer 2024).</p>
-              <hr style="border:none;height:1px;background:var(--rule);margin:10px 0;">
-              <p>I have a <b>BA in Mathematics</b> and a <b>BA in Statistics</b> from <a href="https://www.carleton.edu/math/">Carleton College</a>. During those years, I was fortunate to work with <a href="http://www.sethcooper.net/">Prof. Seth Cooper</a> on generative models, <a href="https://sites.google.com/site/annanrafferty/">Prof. Anna Rafferty</a> on bandits, <a href="https://www.khoury.northeastern.edu/home/camato/">Prof. Christopher Amato</a> on deep RL, and <a href="https://aloy.rbind.io/">Prof. Adam Loy</a> and <a href="https://www.clairekelling.com/">Prof. Claire Kelling</a> on MCMC algorithms and Gaussian Processes.
-              </p>
-              <p>I received the <a href="https://cra.org/about/awards/outstanding-undergraduate-researcher-award/#2023">CRA Outstanding Undergraduate Researcher Award</a>.</p>
-            </td>
-          </tr>
-        </table>
+    <section class="home-hero" aria-labelledby="name-text">
+      <div class="hero-heading">
+        <h1 id="name-text">Zhihan Yang</h1>
+      </div>
+      <img class="hero-portrait" src="{{ '/images/Yang_Zhihan_Photo.jpg' | relative_url }}" width="176" height="176" alt="Portrait of Zhihan Yang">
+      <div class="hero-bio">
+        <p>I'm a 3rd-year PhD candidate at <a href="https://www.cs.cornell.edu/"><img class="affiliation-mark" src="{{ '/images/cornell-mark.png' | relative_url }}" width="48" height="48" alt="">&nbsp;Cornell CS</a>, where I'm fortunate to be advised by <a href="https://johnthickstun.com/">Prof. John Thickstun</a> on machine learning and generative models.</p>
+        <p>I'm interning at <a href="https://research.nvidia.com/labs/genair/"><img class="affiliation-mark" src="{{ '/images/nvidia-mark.png' | relative_url }}" width="46" height="31" alt="">&nbsp;NVIDIA Fundamental GenAI Research</a>. I interned at <a href="https://ifm.ai/"><img class="affiliation-mark affiliation-mark-ifm" src="{{ '/images/ifm-mark.png' | relative_url }}" width="48" height="48" alt="">&nbsp;MBZUAI Institute of Foundation Models</a> working with <a href="https://hunterhector.github.io/">Hector Liu</a> and <a href="https://s-sahoo.com/">Subham Sahoo</a> (Summer 2025).</p>
+        <div id="social-links">
+          <a href="mailto:zhihany@cs.cornell.edu">Email</a>
+          <a href="https://github.com/zhihanyang2022">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=WjinQ20AAAAJ&hl=en">Scholar</a>
+          <a href="https://www.linkedin.com/in/zhihanyang/">LinkedIn</a>
+        </div>
+        <details class="home-disclosure">
+          <summary>Prior to PhD</summary>
+          <p>I have a <b>BA in Mathematics</b> and a <b>BA in Statistics</b> from <a href="https://www.carleton.edu/math/">Carleton College</a>. During those years, I was fortunate to work with <a href="http://www.sethcooper.net/">Prof. Seth Cooper</a> on generative models, <a href="https://sites.google.com/site/annanrafferty/">Prof. Anna Rafferty</a> on bandits, <a href="https://www.khoury.northeastern.edu/home/camato/">Prof. Christopher Amato</a> on deep RL, and <a href="https://aloy.rbind.io/">Prof. Adam Loy</a> and <a href="https://www.clairekelling.com/">Prof. Claire Kelling</a> on MCMC algorithms and Gaussian Processes.</p>
+          <p>I received the <a href="https://cra.org/about/awards/outstanding-undergraduate-researcher-award/#2023">CRA Outstanding Undergraduate Researcher Award</a>.</p>
+          <p>I'm originally from Suzhou, Jiangsu, China.</p>
+        </details>
+      </div>
+    </section>
 
-        <!-- Research -->
-        <h2 class="section-heading" style="margin-top:12px;margin-bottom:20px;">Research</h2>
-        <p style="margin-top:0;margin-bottom:16px;">I specialize in developing principled, controllable and efficient generative models:</p>
+    <section id="research" class="home-section" aria-labelledby="research-heading">
+        <h2 id="research-heading" class="section-heading">Research</h2>
+        <p>I specialize in developing principled, controllable and efficient generative models:</p>
         <!-- target="_self" overrides the page-wide <base target="_blank">, which would
              otherwise open these in-page jumps in a new tab. -->
-        <ul id="focus-list" style="margin-top:16px;margin-bottom:24px;">
+        <ul id="focus-list">
           <li><b>Large-scale training</b>:
             <a href="#paper-sigma" target="_self">Sigma</a> <span class="focus-venue">(ICLR 2027, NVIDIA Tech Report)</span>, <a href="#paper-replaid" target="_self">RePlaid</a> <span class="focus-venue">(NeurIPS 2026)</span>, <a href="#paper-scaling-beyond" target="_self">Scaling Beyond Masked Diffusion</a> <span class="focus-venue">(ICML 2026)</span></li>
           <li><b>Transformer architecture design</b>:
@@ -418,25 +474,47 @@
           <li><b>Reinforcement learning</b>:
             <a href="#paper-adv-bandits" target="_self">Adversarial Bandits</a> <span class="focus-venue">(EDM 2022)</span>, <a href="#paper-hilmo" target="_self">HILMO</a> <span class="focus-venue">(WAFR 2022)</span>, <a href="#paper-rsac" target="_self">RSAC</a> <span class="focus-venue">(NeurIPS Deep RL Workshop 2021)</span></li>
         </ul>
+    </section>
 
-        <!-- News -->
-        <h2 class="section-heading" style="margin-top:36px;margin-bottom:20px;">News</h2>
-        <ul id="news-list" style="margin-top:16px;margin-bottom:24px;">
-          <li><b>2026/12</b>: Sigma accepted at <b>ICLR 2027</b>. See you in SF!</li>
-          <li><b>2026/11</b>: Invited talk at <b><a href="https://haoailab.com/people/">Hao AI Lab</a>, UC San Diego</b>: Large Language Continuous Diffusion Models. </li>
-          <li><b>2026/10</b>: Invited talk at <b><a href="https://zhenxuan00.github.io/">GSAI-ML Group</a>, Renmin University of China</b>: Large Language Continuous Diffusion Models. </li>
-          <li><b>2026/09</b>: RePlaid accepted at <b>NeurIPS 2026</b>. See you in Atlanta!</li>
-          <li><b>2026/07</b>: RePlaid accepted as <span style="color:red">Oral</span> at <b>COLM 2026</b> - Workshop on Non-Autoregressive Language Models. See you in SF!</li>
-          <li><b>2026/04</b>: Esoteric Language Models accepted at <b>ICML 2026</b>. See you in Korea!</li>
-          <li><b>2026/03</b>: Started my research internship at <b>NVIDIA Fundamental GenAI Research</b>.</li>
-          <li><b>2026/03</b>: Esoteric Language Models accepted as <span style="color:red">Oral</span> at <b>ICLR 2026</b> - Workshop on Multi-Modal Intelligence. See you in Rio!</li>
-          <li><b>2025/05</b>: Started my research internship at <b>MBZUAI Institute of Foundation Models</b>.</li>
+    <section id="news" class="home-section home-news" aria-labelledby="news-heading">
+      <h2 id="news-heading" class="section-heading">News</h2>
+      <ul class="news-list">
+        <li><time datetime="2026-12">Dec 2026</time><span>Sigma accepted at <b>ICLR 2027</b>. See you in SF!</span></li>
+        <li><time datetime="2026-11">Nov 2026</time><span>Invited talk at <b><a href="https://haoailab.com/people/">Hao AI Lab</a>, UC San Diego</b>: Large Language Continuous Diffusion Models.</span></li>
+        <li><time datetime="2026-10">Oct 2026</time><span>Invited talk at <b><a href="https://zhenxuan00.github.io/">GSAI-ML Group</a>, Renmin University of China</b>: Large Language Continuous Diffusion Models.</span></li>
+        <li><time datetime="2026-09">Sep 2026</time><span>RePlaid accepted at <b>NeurIPS 2026</b>. See you in Atlanta!</span></li>
+      </ul>
+      <details class="home-disclosure">
+        <summary>Earlier news</summary>
+        <ul class="news-list">
+          <li><time datetime="2026-07">Jul 2026</time><span>RePlaid accepted as <span style="color:red">Oral</span> at <b>COLM 2026</b> - Workshop on Non-Autoregressive Language Models. See you in SF!</span></li>
+          <li><time datetime="2026-04">Apr 2026</time><span>Esoteric Language Models accepted at <b>ICML 2026</b>. See you in Korea!</span></li>
+          <li><time datetime="2026-03">Mar 2026</time><span>Started my research internship at <b>NVIDIA Fundamental GenAI Research</b>.</span></li>
+          <li><time datetime="2026-03">Mar 2026</time><span>Esoteric Language Models accepted as <span style="color:red">Oral</span> at <b>ICLR 2026</b> - Workshop on Multi-Modal Intelligence. See you in Rio!</span></li>
+          <li><time datetime="2025-05">May 2025</time><span>Started my research internship at <b>MBZUAI Institute of Foundation Models</b>.</span></li>
         </ul>
+      </details>
+    </section>
 
-        <!-- Publications -->
-        <h2 class="section-heading" style="margin-top:36px;margin-bottom:20px;">Publications</h2>
+        {% if page.url == '/' or page.url == '/index.html' %}
+        <section id="blog" class="home-section" aria-labelledby="blog-heading">
+          <h2 id="blog-heading" class="section-heading">Blog</h2>
+          {% assign entries = site.blog | sort: 'date' | reverse %}
+          <ul class="blog-entries">
+            {% for entry in entries %}
+            <li>
+              <h3><a href="{{ entry.url | relative_url }}" target="_self">{{ entry.title | escape }}</a></h3>
+              <time datetime="{{ entry.date | date: '%Y-%m-%d' }}">{{ entry.date | date: '%b %-d, %Y' }}</time>
+              <p>{{ entry.description | escape }}</p>
+            </li>
+            {% endfor %}
+          </ul>
+        </section>
+        {% endif %}
 
-        <table id="papers-table" style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
+    <section id="publications" class="home-section" aria-labelledby="publications-heading">
+        <h2 id="publications-heading" class="section-heading">Publications</h2>
+        <table id="papers-table">
 
           <tr id="paper-sigma">
             <td style="padding:2.5%;width:25%;vertical-align:middle;min-width:120px">
@@ -668,47 +746,30 @@
           </tr>
 
         </table>
+    </section>
 
-        <br>
-        <br>
-        <br>
+        {% if page.url == '/' or page.url == '/index.html' %}
+        <section class="visitor-map" aria-labelledby="visitor-map-heading">
+          <h2 id="visitor-map-heading">Visitor map</h2>
+          <iframe src="{{ '/visitor-map.html' | relative_url }}" title="World map of approximate visitor locations"
+                  width="520" height="260" sandbox="allow-scripts" referrerpolicy="origin"></iframe>
+          <a href="https://whos.amung.us/stats/sz1zlh1257/" rel="noopener noreferrer">Map by whos.amung.us</a>
+          <details class="visitor-privacy">
+            <summary>Visitor data</summary>
+            <p>The homepage uses Google Analytics to measure site traffic and whos.amung.us to display approximate
+              visitor locations. These services receive browsing information and may use cookies. The map provider
+              estimates location from the visitor's IP address and stores its analytics on its servers.</p>
+            <a href="https://policies.google.com/privacy" rel="noopener noreferrer">Google privacy policy</a>
+            <a href="https://whos.amung.us/legal/privacy/" rel="noopener noreferrer">Map privacy policy and opt-out</a>
+          </details>
+        </section>
+        {% endif %}
 
-        <!-- Other projects -->
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <tr>
-            <td style="padding:2.5%;width:100%;vertical-align:middle">
-              <h2 class="section-heading">Other Projects</h2>
-              <p>Upcoming.
-              </p>
-            </td>
-          </tr>
-        </table>
-
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-        </table>
-
-        <br>
-        <br>
-        <br>
-
-        <!-- Footer -->
-        <table style="width:100%;border:0px;border-spacing:0px;border-collapse:separate;margin-right:auto;margin-left:auto;">
-          <tr>
-            <td style="padding:0px">
-              <br>
-              <p style="text-align:center;font-size:small;color:var(--text-soft);">
-                Design and source code modified from <a style="font-size:small;" href="https://jonbarron.info">Jon Barron's website</a>
-              </p>
-              <p style="text-align:center;font-size:small;color:var(--text-soft);">
-                &copy; All rights reserved by Zhihan Yang
-              </p>
-            </td>
-          </tr>
-        </table>
-
-      </td>
-    </tr>
-  </table>
+    <footer class="home-footer">
+      <p>Design and source code modified from <a href="https://jonbarron.info">Jon Barron's website</a></p>
+      <p>&copy; All rights reserved by Zhihan Yang</p>
+    </footer>
+  </main>
 
   <script>
     // Night-mode toggle. The initial theme is already set by the inline script
@@ -792,67 +853,6 @@
       window.addEventListener('scroll', function() {
         tip.classList.remove('is-visible');
       }, { passive: true });
-    });
-
-    document.addEventListener('DOMContentLoaded', function() {
-      var el = document.getElementById('name-text');
-      if (!el) return;
-
-      var textNodes = [];
-      var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null, false);
-      while (walker.nextNode()) {
-        var node = walker.currentNode;
-        if (node.textContent.trim().length > 0) {
-          var thresholds = [];
-          for (var i = 0; i < node.textContent.length; i++) {
-            thresholds.push(Math.random());
-          }
-          textNodes.push({ node: node, original: node.textContent, thresholds: thresholds });
-        }
-      }
-
-      var pool = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
-      var totalSteps = 10;
-      var stepMs = 75;
-      var step = 0;
-
-      // Start fully scrambled
-      textNodes.forEach(function(entry) {
-        var s = '';
-        for (var i = 0; i < entry.original.length; i++) {
-          var ch = entry.original[i];
-          if (ch === ' ' || ch === '\n' || ch === '\t') { s += ch; }
-          else { s += pool[Math.floor(Math.random() * pool.length)]; }
-        }
-        entry.node.textContent = s;
-      });
-
-      var interval = setInterval(function() {
-        step++;
-        var progress = step / totalSteps;
-
-        textNodes.forEach(function(entry) {
-          var s = '';
-          for (var i = 0; i < entry.original.length; i++) {
-            var ch = entry.original[i];
-            if (ch === ' ' || ch === '\n' || ch === '\t') {
-              s += ch;
-            } else if (entry.thresholds[i] < progress) {
-              s += ch;
-            } else {
-              s += pool[Math.floor(Math.random() * pool.length)];
-            }
-          }
-          entry.node.textContent = s;
-        });
-
-        if (step >= totalSteps) {
-          clearInterval(interval);
-          textNodes.forEach(function(entry) {
-            entry.node.textContent = entry.original;
-          });
-        }
-      }, stepMs);
     });
   </script>
 </body>
